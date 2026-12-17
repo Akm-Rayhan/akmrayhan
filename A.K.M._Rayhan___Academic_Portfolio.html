@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.K.M. Rayhan — Mathematical Sciences</title>
+  <meta name="description" content="Academic portfolio of A.K.M. Rayhan, PhD Student and Graduate Teaching Assistant in Mathematical Sciences at Indiana University Indianapolis." />
+
+  <!-- Google Fonts with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS (Pure CSS Custom Properties for Light & Dark Modes)
+       ===================================================================== */
+    :root {
+      --bg: #faf9f6;
+      --bg-header: rgba(250, 249, 246, 0.94);
+      --surface: #ffffff;
+      --surface-subtle: #f3f2ee;
+      --text: #1e293b;
+      --text-strong: #0f172a;
+      --text-muted: #526071;
+      --border: #e2e0da;
+      --border-strong: #cbd5e1;
+      --accent: #1e3a5f;
+      --accent-hover: #2d5282;
+      --accent-text: #ffffff;
+      --accent-soft: #eef3f9;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-cv: 'EB Garamond', Georgia, 'Times New Roman', serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-header: rgba(11, 17, 32, 0.94);
+      --surface: #111a2e;
+      --surface-subtle: #18233c;
+      --text: #e2e8f0;
+      --text-strong: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #243047;
+      --border-strong: #334155;
+      --accent: #4f6ef7;
+      --accent-hover: #6480f9;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(79, 110, 247, 0.14);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =====================================================================
+       2. BASE RESET & TYPOGRAPHY
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, p, ul {
+      margin-top: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Offset anchor scrolling so sticky header never hides section titles */
+    section[id] {
+      scroll-margin-top: 120px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* =====================================================================
+       3. SPLIT STICKY HEADER
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand-block {
+      min-width: 0;
+    }
+
+    .brand-name {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 3vw, 1.85rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-strong);
+      letter-spacing: -0.01em;
+      transition: color 0.2s ease;
+    }
+
+    .brand-name:hover {
+      color: var(--accent);
+    }
+
+    .brand-subtitle {
+      margin: 0.2rem 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Exactly 3 always-visible quick-action buttons below the name */
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.36rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pill-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .pill-btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-text);
+    }
+
+    /* Right corner nav + controls */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+      padding-top: 0.15rem;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      padding: 0.4rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--text-strong);
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-strong);
+      margin: 0 0.25rem;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.42rem 0.72rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hamburger-btn {
+      display: none;
+      padding: 0.42rem 0.52rem;
+    }
+
+    .mobile-menu {
+      display: none;
+      padding: 0.65rem 0 0.9rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    @media (max-width: 768px) {
+      .desktop-nav,
+      .nav-divider {
+        display: none;
+      }
+      .hamburger-btn {
+        display: inline-flex;
+      }
+    }
+
+    /* =====================================================================
+       4. MAIN SECTIONS & CARDS
+       ===================================================================== */
+    .section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 2.5vw, 2rem);
+      font-weight: 600;
+      color: var(--text-strong);
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-text p {
+      color: var(--text);
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .about-text p.muted {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn.solid {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn.solid:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .monogram {
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .snapshot-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .snapshot-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .snapshot-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .snapshot-value {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-strong);
+      margin: 0;
+    }
+
+    /* Filter Pills */
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-btn {
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Stack & Grid Layouts */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.24rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: var(--surface-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-strong);
+      margin-bottom: 0.4rem;
+      line-height: 1.35;
+    }
+
+    .card-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .course-list {
+      margin: 0.75rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .course-list li {
+      margin-bottom: 0.28rem;
+    }
+
+    .card-footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .card-footer-link:hover {
+      text-decoration: underline;
+    }
+
+    .hidden-card {
+      display: none !important;
+    }
+
+    /* Contact Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-field {
+      margin-bottom: 0.9rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.6rem 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    textarea.form-input {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    /* Footer & Collapsible Deploy Guide */
+    .site-footer {
+      padding: 2.25rem 0 3rem;
+    }
+
+    .deploy-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .deploy-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.25rem;
+      background: transparent;
+      border: none;
+      color: var(--text-strong);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .deploy-chevron {
+      transition: transform 0.2s ease;
+    }
+
+    .deploy-toggle[aria-expanded="true"] .deploy-chevron {
+      transform: rotate(180deg);
+    }
+
+    .deploy-content {
+      display: none;
+      padding: 0 1.25rem 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .deploy-content.open {
+      display: block;
+    }
+
+    .deploy-content ol {
+      margin: 0.9rem 0 1rem;
+      padding-left: 1.25rem;
+    }
+
+    .deploy-content li {
+      margin-bottom: 0.35rem;
+    }
+
+    .deploy-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      background: var(--surface-subtle);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      color: var(--text-strong);
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       5. CLASSIC LATEX-STYLE ACADEMIC CV MODAL
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(10, 15, 28, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-shell {
+      width: 100%;
+      max-width: 880px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      background: #e5e7eb;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.8rem 1.25rem;
+      background: #ffffff;
+      border-bottom: 1px solid #d1d5db;
+      color: #111827;
+    }
+
+    .modal-toolbar-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .modal-toolbar-note {
+      font-size: 0.72rem;
+      color: #6b7280;
+      margin: 0.1rem 0 0;
+    }
+
+    .modal-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cv-toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #1f2937;
+    }
+
+    .cv-toolbar-btn:hover {
+      background: #f3f4f6;
+    }
+
+    .cv-toolbar-btn.primary {
+      background: #1e3a5f;
+      border-color: #1e3a5f;
+      color: #ffffff;
+    }
+
+    .cv-toolbar-btn.primary:hover {
+      background: #2d5282;
+    }
+
+    .cv-paper-wrap {
+      padding: 1.5rem 1rem 2rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Always white paper & dark ink regardless of dark mode */
+    .cv-paper {
+      width: 100%;
+      max-width: 820px;
+      background: #ffffff !important;
+      color: #111111 !important;
+      font-family: var(--font-cv);
+      line-height: 1.48;
+      padding: 3rem 3.5rem;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.08);
+      font-size: 15px;
+    }
+
+    @media (max-width: 640px) {
+      .cv-paper {
+        padding: 1.75rem 1.25rem;
+        font-size: 14px;
+      }
+    }
+
+    .cv-header {
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .cv-name {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #111111;
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .cv-contact-line {
+      margin: 0.12rem 0;
+      font-size: 0.94rem;
+      color: #222222;
+    }
+
+    .cv-link {
+      color: #8b2c2c !important;
+      text-decoration: none;
+    }
+
+    .cv-link:hover {
+      text-decoration: underline;
+    }
+
+    .cv-section {
+      margin-top: 1.25rem;
+    }
+
+    .cv-section-heading {
+      font-size: 1.08rem;
+      font-weight: 700;
+      font-style: italic;
+      color: #111111;
+      border-bottom: 0.75px solid #222222;
+      padding-bottom: 2px;
+      margin-bottom: 0.6rem;
+    }
+
+    .cv-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .cv-edu-item {
+      margin-bottom: 0.75rem;
+    }
+
+    .cv-edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-edu-item p {
+      margin: 0.1rem 0;
+    }
+
+    .cv-list {
+      margin: 0.3rem 0 0.6rem;
+      padding-left: 1.35rem;
+    }
+
+    .cv-list li {
+      margin-bottom: 0.25rem;
+    }
+
+    .cv-page-num {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #333333;
+    }
+
+    /* =====================================================================
+       6. TOAST NOTIFICATION
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.05rem;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .toast.show {
+      display: inline-flex;
+    }
+
+    /* =====================================================================
+       7. PRINT STYLES (Prints ONLY the White LaTeX CV Sheet)
+       ===================================================================== */
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.5in 0.55in;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      body > *:not(#cv-modal) {
+        display: none !important;
+      }
+
+      #cv-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        backdrop-filter: none !important;
+      }
+
+      .modal-shell {
+        max-width: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        border-radius: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .cv-paper-wrap {
+        padding: 0 !important;
+      }
+
+      .cv-paper {
+        max-width: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =================================================================
+       SPLIT STICKY HEADER
+       Left: Name, Subtitle, & 3 always-visible quick buttons
+       Right: Remaining links + Light/Dark toggle + Mobile hamburger
+       ================================================================= -->
+  <header class="site-header" id="top">
+    <div class="container">
+      <div class="header-inner">
+        <!-- Left side -->
+        <div class="brand-block">
+          <a href="#top" class="brand-name">A.K.M. Rayhan</a>
+          <p class="brand-subtitle">PhD Student in Mathematical Sciences &middot; IU Indianapolis</p>
+          <div class="quick-actions" role="navigation" aria-label="Primary quick actions">
+            <a href="#research" class="pill-btn primary">Research</a>
+            <button type="button" class="pill-btn js-open-cv">CV</button>
+            <a href="#contact" class="pill-btn">Contact</a>
+          </div>
+        </div>
+
+        <!-- Right side -->
+        <div class="header-right">
+          <nav class="desktop-nav" aria-label="Secondary navigation">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#teaching" class="nav-link">Teaching</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#skills" class="nav-link">Skills</a>
+          </nav>
+
+          <span class="nav-divider" aria-hidden="true"></span>
+
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle light or dark theme">
+            <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span id="theme-label">Dark</span>
+          </button>
+
+          <button type="button" id="hamburger-btn" class="icon-btn hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg id="menu-open-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg id="menu-close-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu (secondary links only) -->
+      <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile secondary navigation">
+        <a href="#about" class="nav-link js-mobile-link">About</a>
+        <a href="#teaching" class="nav-link js-mobile-link">Teaching</a>
+        <a href="#projects" class="nav-link js-mobile-link">Projects</a>
+        <a href="#skills" class="nav-link js-mobile-link">Skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===============================================================
+         ABOUT SECTION
+         =============================================================== -->
+    <section id="about" class="section">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 class="section-title">About</h2>
+          <p>
+            I am a PhD student and Graduate Teaching Assistant in the Department of Mathematical Sciences at
+            <strong>Indiana University Indianapolis</strong> (Fall 2026&ndash;Present). My research focuses on
+            epidemiological modeling, stochastic differential equations, parameter estimation, operations research,
+            mathematical finance, and game-theoretic modeling of drug resistance.
+          </p>
+          <p class="muted">
+            Prior to joining IU Indianapolis, I served as a Lecturer / Adjunct Lecturer in Mathematics at
+            <strong>United International University (UIU)</strong> and <strong>Presidency University</strong>.
+            I earned my <strong>M.S. (Thesis) in Mathematics</strong> (GPA: 3.92/4.00, Rank: 6th) and
+            <strong>B.S. (Honors) in Mathematics</strong> (CGPA: 3.56/4.00, Rank: 10th) from the
+            <strong>University of Dhaka</strong>.
+          </p>
+
+          <div class="btn-row">
+            <button type="button" class="btn solid js-open-cv">View Academic CV</button>
+            <button type="button" class="btn js-copy-email">Copy Email</button>
+            <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+            <a href="https://www.youtube.com/@yourchannel" target="_blank" rel="noopener noreferrer" class="btn">YouTube</a>
+          </div>
+        </div>
+
+        <aside class="card" aria-label="Academic snapshot">
+          <div class="monogram" aria-hidden="true">AR</div>
+          <div class="snapshot-item">
+            <div class="snapshot-label">Current Position</div>
+            <p class="snapshot-value">PhD Student &amp; GTA, IU Indianapolis</p>
+          </div>
+          <div class="snapshot-item">
+            <div class="snapshot-label">M.S. (Thesis) Mathematics</div>
+            <p class="snapshot-value">University of Dhaka &middot; 3.92/4.00 (6th)</p>
+          </div>
+          <div class="snapshot-item">
+            <div class="snapshot-label">B.S. (Honors) Mathematics</div>
+            <p class="snapshot-value">University of Dhaka &middot; 3.56/4.00 (10th)</p>
+          </div>
+          <div class="snapshot-item">
+            <div class="snapshot-label">Location</div>
+            <p class="snapshot-value">Indianapolis, IN, USA</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         RESEARCH SECTION (Filterable)
+         =============================================================== -->
+    <section id="research" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Research</h2>
+          <p class="section-subtitle">Theses, modeling projects, and quantitative methods</p>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filter research">
+          <button type="button" class="filter-btn active" data-filter-group="research" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter-group="research" data-filter="epidemiology">Epidemiology</button>
+          <button type="button" class="filter-btn" data-filter-group="research" data-filter="stochastic">Stochastic</button>
+          <button type="button" class="filter-btn" data-filter-group="research" data-filter="applied">Applied Math</button>
+        </div>
+      </div>
+
+      <div class="stack" id="research-cards">
+        <article class="card" data-group="research" data-category="epidemiology stochastic">
+          <div class="card-meta">
+            <span class="kicker">M.S. Thesis &middot; University of Dhaka</span>
+            <div class="tag-row">
+              <span class="tag">Epidemiology</span>
+              <span class="tag">Stochastic</span>
+            </div>
+          </div>
+          <h3 class="card-title">Stochastic Factors in Dengue Transmission in Bangladesh</h3>
+          <p class="card-body">
+            Investigated the impact of environmental and demographic stochasticity on dengue outbreak persistence,
+            peak timing, and epidemic thresholds using stochastic differential equations.
+          </p>
+        </article>
+
+        <article class="card" data-group="research" data-category="epidemiology">
+          <div class="card-meta">
+            <span class="kicker">Undergraduate Project &middot; University of Dhaka</span>
+            <div class="tag-row">
+              <span class="tag">Epidemiology</span>
+            </div>
+          </div>
+          <h3 class="card-title">Mathematical Modeling of COVID-19 Dynamics</h3>
+          <p class="card-body">
+            Formulated and analyzed compartmental epidemic models to examine transmission rates, reproduction numbers,
+            and the effect of public health interventions during the COVID-19 pandemic.
+          </p>
+        </article>
+
+        <article class="card" data-group="research" data-category="epidemiology stochastic applied">
+          <div class="card-meta">
+            <span class="kicker">Current Exploration</span>
+            <div class="tag-row">
+              <span class="tag">Applied Math</span>
+              <span class="tag">Stochastic</span>
+            </div>
+          </div>
+          <h3 class="card-title">Antibiotic Resistance &amp; Cancer Drug Resistance Modeling</h3>
+          <p class="card-body">
+            Exploring game-theoretic, stochastic, and mathematical modeling frameworks to study evolutionary dynamics,
+            adaptive therapy, and drug resistance emergence.
+          </p>
+        </article>
+
+        <article class="card" data-group="research" data-category="applied stochastic">
+          <div class="card-meta">
+            <span class="kicker">Methodology</span>
+            <div class="tag-row">
+              <span class="tag">Applied Math</span>
+            </div>
+          </div>
+          <h3 class="card-title">Parameter Estimation &amp; Inverse Modeling</h3>
+          <p class="card-body">
+            Calibration of dynamical systems using Non-Linear Least Squares, the Levenberg&ndash;Marquardt algorithm,
+            and evolutionary optimization via Genetic Algorithms, alongside broader interests in operations research
+            and mathematical finance.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         TEACHING SECTION
+         =============================================================== -->
+    <section id="teaching" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Teaching</h2>
+          <p class="section-subtitle">Academic appointments and undergraduate instruction</p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <article class="card">
+          <div class="card-meta">
+            <span class="kicker">Graduate Teaching Assistant</span>
+            <span class="tag">Fall 2026 &ndash; Present</span>
+          </div>
+          <h3 class="card-title">Indiana University Indianapolis</h3>
+          <p class="card-body">Department of Mathematical Sciences, Indianapolis, IN, USA.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span class="kicker">Lecturer / Adjunct Lecturer</span>
+            <span class="tag">Previous Appointment</span>
+          </div>
+          <h3 class="card-title">United International University (UIU) &amp; Presidency University</h3>
+          <p class="card-body">Taught core undergraduate mathematics courses for science and engineering students:</p>
+          <ul class="course-list">
+            <li>MAT111: Differential &amp; Integral Calculus</li>
+            <li>MAT113: Ordinary Differential Equations &amp; Laplace Transformation</li>
+            <li>MAT211: Linear Algebra</li>
+            <li>Integral Calculus (Math 2)</li>
+            <li>Math 3</li>
+            <li>Probability &amp; Statistics for Computer Science</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         PROJECTS SECTION (Filterable)
+         =============================================================== -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Projects &amp; Outreach</h2>
+          <p class="section-subtitle">Web dashboards, workflow automation, and educational content</p>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-btn active" data-filter-group="projects" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter-group="projects" data-filter="software">Software</button>
+          <button type="button" class="filter-btn" data-filter-group="projects" data-filter="academic">Academic</button>
+          <button type="button" class="filter-btn" data-filter-group="projects" data-filter="content">Content</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="project-cards">
+        <article class="card" data-group="projects" data-category="software">
+          <span class="kicker">Software</span>
+          <h3 class="card-title" style="margin-top:0.35rem;">FinTrack</h3>
+          <p class="card-body">
+            Personal expense-monitoring web dashboard backed by Google Sheets and Google Apps Script for lightweight financial tracking.
+          </p>
+          <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="card-footer-link">View Repository &rarr;</a>
+        </article>
+
+        <article class="card" data-group="projects" data-category="academic software">
+          <span class="kicker">Academic &middot; Automation</span>
+          <h3 class="card-title" style="margin-top:0.35rem;">Automated Grade &amp; Assignment Tracking</h3>
+          <p class="card-body">
+            Custom Chrome extension and Google Sheets formulas designed to streamline assignment tracking, submission checks, and grade entry.
+          </p>
+          <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="card-footer-link">Details &rarr;</a>
+        </article>
+
+        <article class="card" data-group="projects" data-category="content">
+          <span class="kicker">Content &middot; Outreach</span>
+          <h3 class="card-title" style="margin-top:0.35rem;">MATLAB Tutorial YouTube Channel</h3>
+          <p class="card-body">
+            The &ldquo;A.K.M. Rayhan&rdquo; channel featuring practical video tutorials on MATLAB programming, numerical methods, and academic computing.
+          </p>
+          <a href="https://www.youtube.com/@yourchannel" target="_blank" rel="noopener noreferrer" class="card-footer-link">Visit Channel &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SKILLS SECTION
+         =============================================================== -->
+    <section id="skills" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Skills</h2>
+          <p class="section-subtitle">Computational tools and mathematical foundations</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Programming &amp; Tools</h3>
+          <div class="tag-row" style="margin-top:0.75rem;">
+            <span class="tag">MATLAB</span>
+            <span class="tag">Python</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">SciPy</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">Seaborn</span>
+            <span class="tag">R</span>
+            <span class="tag">LaTeX</span>
+            <span class="tag">Beamer</span>
+            <span class="tag">TikZ</span>
+            <span class="tag">Google Apps Script</span>
+            <span class="tag">Excel</span>
+            <span class="tag">Google Sheets</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Mathematics</h3>
+          <div class="tag-row" style="margin-top:0.75rem;">
+            <span class="tag">Measure Theory</span>
+            <span class="tag">Real Analysis</span>
+            <span class="tag">Probability</span>
+            <span class="tag">Differential Equations</span>
+            <span class="tag">Linear Algebra</span>
+            <span class="tag">Stochastic Processes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         CONTACT SECTION
+         =============================================================== -->
+    <section id="contact" class="section" style="border-bottom:none;">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Contact</h2>
+          <p class="section-subtitle">Reach out regarding research, teaching, or collaborations</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <h3 class="card-title">Direct Details</h3>
+          <div class="snapshot-item">
+            <div class="snapshot-label">Email</div>
+            <p class="snapshot-value">
+              <a href="mailto:your-email@iu.edu" style="color:var(--accent);">your-email@iu.edu</a>
+            </p>
+          </div>
+          <div class="snapshot-item">
+            <div class="snapshot-label">GitHub</div>
+            <p class="snapshot-value">
+              <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">github.com/yourusername</a>
+            </p>
+          </div>
+          <div class="snapshot-item">
+            <div class="snapshot-label">Location</div>
+            <p class="snapshot-value">Indianapolis, IN, USA</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn solid js-copy-email">Copy Email</button>
+            <button type="button" class="btn js-open-cv">Open CV</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:0.85rem;">Send a Message</h3>
+          <form id="contact-form" novalidate>
+            <div class="form-field">
+              <label for="contact-name">Your Name</label>
+              <input id="contact-name" type="text" class="form-input" placeholder="e.g., Jane Doe" required />
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Your Email</label>
+              <input id="contact-email" type="email" class="form-input" placeholder="e.g., jane@university.edu" required />
+            </div>
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" class="form-input" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn solid" style="width:100%; justify-content:center;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       FOOTER & COLLAPSIBLE GITHUB PAGES DEPLOYMENT GUIDE
+       ================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="deploy-box">
+        <button type="button" id="deploy-toggle" class="deploy-toggle" aria-expanded="false" aria-controls="deploy-content">
+          <span>How to Publish This Site on GitHub Pages</span>
+          <svg class="deploy-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div id="deploy-content" class="deploy-content">
+          <ol>
+            <li>Create a public GitHub repository named <code>yourusername.github.io</code>.</li>
+            <li>Upload this single file as <code>index.html</code> to the <code>main</code> branch.</li>
+            <li>Go to <strong>Settings &rarr; Pages</strong>, select <strong>Deploy from a branch</strong>, choose <code>main</code> / <code>(root)</code>, and click <strong>Save</strong>.</li>
+            <li>Wait 1&ndash;2 minutes, then visit <code>https://yourusername.github.io</code>.</li>
+          </ol>
+          <button type="button" id="copy-steps-btn" class="btn">Copy Steps</button>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>&copy; <span id="current-year">2026</span> A.K.M. Rayhan. All rights reserved.</span>
+        <span>Built as a single self-contained HTML file for GitHub Pages.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       CLASSIC LATEX-STYLE ACADEMIC CV MODAL
+       ================================================================= -->
+  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div class="modal-shell">
+      <!-- Toolbar (hidden when printing) -->
+      <div class="modal-toolbar no-print">
+        <div>
+          <h3 id="cv-modal-title" class="modal-toolbar-title">Curriculum Vitae</h3>
+          <p class="modal-toolbar-note">If preview blocks printing, open downloaded index.html directly in your browser.</p>
+        </div>
+        <div class="modal-toolbar-actions">
+          <button type="button" id="cv-copy-email-btn" class="cv-toolbar-btn js-copy-email">Copy Email</button>
+          <button type="button" id="cv-print-btn" class="cv-toolbar-btn primary">Print / Save as PDF</button>
+          <button type="button" id="close-cv-btn" class="cv-toolbar-btn" aria-label="Close CV modal">&times; Close</button>
+        </div>
+      </div>
+
+      <!-- White Paper LaTeX Sheet -->
+      <div class="cv-paper-wrap">
+        <article class="cv-paper" id="cv-printable">
+          <header class="cv-header">
+            <h1 class="cv-name">A.K.M. Rayhan</h1>
+            <p class="cv-contact-line">Indianapolis, IN, USA</p>
+            <p class="cv-contact-line">
+              &bull; Email: <a href="mailto:your-email@iu.edu" class="cv-link">your-email@iu.edu</a>
+              &nbsp;&nbsp;&bull; Website: <a href="https://yourusername.github.io" target="_blank" rel="noopener noreferrer" class="cv-link">yourusername.github.io</a>
+            </p>
+          </header>
+
+          <section class="cv-section">
+            <h2 class="cv-section-heading">Research Interests</h2>
+            <p style="margin:0;">
+              Epidemiological modeling; stochastic differential equations; parameter estimation; operations research;
+              mathematical finance; mathematical and game-theoretic modeling of drug resistance.
+            </p>
+          </section>
+
+          <section class="cv-section">
+            <h2 class="cv-section-heading">Education</h2>
+            <div class="cv-edu-item">
+              <div class="cv-row">
+                <strong>Indiana University Indianapolis</strong>
+                <span>2026&ndash;Present</span>
+              </div>
+              <p>Ph.D. in Mathematical Sciences, Graduate Teaching Assistant</p>
+            </div>
+            <div class="cv-edu-item">
+              <div class="cv-row">
+                <strong>University of Dhaka, Bangladesh</strong>
+                <span>M.S. (Thesis)</span>
+              </div>
+              <p>M.S. (Thesis) in Mathematics, GPA: 3.92/4.00 (Rank: 6th)</p>
+              <p>Thesis: <em>Stochastic factors in dengue transmission in Bangladesh</em></p>
+            </div>
+            <div class="cv-edu-item">
+              <div class="cv-row">
+                <strong>University of Dhaka, Bangladesh</strong>
+                <span>B.S. (Honors)</span>
+              </div>
+              <p>B.S. (Honors) in Mathematics, CGPA: 3.56/4.00 (Rank: 10th)</p>
+              <p>Project: <em>Mathematical modeling of COVID-19 dynamics</em></p>
+            </div>
+          </section>
+
+          <section class="cv-section">
+            <h2 class="cv-section-heading">Teaching Experience</h2>
+            <p style="margin:0 0 0.25rem;">
+              &#9733; <strong>Graduate Teaching Assistant</strong> &mdash; <u>Indiana University Indianapolis</u> (Fall 2026&ndash;Present)
+            </p>
+            <p style="margin:0.65rem 0 0.25rem;">
+              &#9733; <strong>Lecturer / Adjunct Lecturer</strong> &mdash; <u>United International University (UIU) &amp; Presidency University</u>
+            </p>
+            <ul class="cv-list">
+              <li>MAT111: Differential and Integral Calculus</li>
+              <li>MAT113: Ordinary Differential Equations and Laplace Transformation</li>
+              <li>MAT211: Linear Algebra</li>
+              <li>Integral Calculus (Math 2) &amp; Math 3</li>
+              <li>Probability and Statistics for Computer Science</li>
+            </ul>
+          </section>
+
+          <section class="cv-section">
+            <h2 class="cv-section-heading">Technical Skills</h2>
+            <p style="margin:0;">
+              MATLAB, Python (NumPy, Pandas, SciPy, Matplotlib, Scikit-learn, Seaborn), R, LaTeX (Beamer, TikZ),
+              Google Apps Script, Microsoft Excel, Google Sheets.
+            </p>
+          </section>
+
+          <section class="cv-section">
+            <h2 class="cv-section-heading">Academic References</h2>
+            <ul class="cv-list">
+              <li><strong>Dr. Chondranath Poddar</strong>, Department of Mathematics, University of Dhaka</li>
+              <li><strong>Dr. Md. Shariful Islam</strong>, Associate Professor, Department of Mathematics, University of Dhaka</li>
+              <li><strong>Dr. Jashodhan Saha</strong>, Professor, Institute of Natural Sciences, United International University</li>
+            </ul>
+          </section>
+
+          <div class="cv-page-num">1</div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-message">Done.</span>
+  </div>
+
+  <!-- =================================================================
+       SELF-CONTAINED VANILLA JAVASCRIPT (Null-safe, zero dependencies)
+       ================================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const EMAIL_ADDRESS = 'your-email@iu.edu';
+
+      // 1. Dynamic Year
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // 2. Toast Helper
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastMsgEl) return;
+        toastMsgEl.textContent = message;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 3200);
+      }
+
+      // 3. Safe Copy-to-Clipboard Helper (works inside sandboxed iframes)
+      function copyText(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(ta);
+        showToast(copied ? successMsg : 'Copy manually: ' + text);
+      }
+
+      // Wire all "Copy Email" buttons
+      document.querySelectorAll('.js-copy-email').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          copyText(EMAIL_ADDRESS, 'Email copied: ' + EMAIL_ADDRESS);
+        });
+      });
+
+      // 4. Theme Toggle (Pure CSS data-theme on <html> with safe localStorage)
+      const rootEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const iconMoon = document.getElementById('icon-moon');
+      const iconSun = document.getElementById('icon-sun');
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        rootEl.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
+        if (iconMoon) iconMoon.style.display = isDark ? 'none' : 'inline';
+        if (iconSun) iconSun.style.display = isDark ? 'inline' : 'none';
+      }
+
+      let savedTheme = 'light';
+      try {
+        const stored = window.localStorage.getItem('akm_theme');
+        if (stored === 'dark' || stored === 'light') {
+          savedTheme = stored;
+        }
+      } catch (err) {
+        savedTheme = 'light';
+      }
+      applyTheme(savedTheme);
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          try {
+            window.localStorage.setItem('akm_theme', next);
+          } catch (err) {
+            // Safe fallback when storage is unavailable
+          }
+        });
+      }
+
+      // 5. Mobile Hamburger Menu
+      const hamburgerBtn = document.getElementById('hamburger-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuOpenIcon = document.getElementById('menu-open-icon');
+      const menuCloseIcon = document.getElementById('menu-close-icon');
+
+      function setMobileMenu(open) {
+        if (!hamburgerBtn || !mobileMenu) return;
+        mobileMenu.classList.toggle('open', open);
+        hamburgerBtn.setAttribute('aria-expanded', String(open));
+        if (menuOpenIcon) menuOpenIcon.style.display = open ? 'none' : 'inline';
+        if (menuCloseIcon) menuCloseIcon.style.display = open ? 'inline' : 'none';
+      }
+
+      if (hamburgerBtn && mobileMenu) {
+        hamburgerBtn.addEventListener('click', () => {
+          const isOpen = mobileMenu.classList.contains('open');
+          setMobileMenu(!isOpen);
+        });
+      }
+
+      document.querySelectorAll('.js-mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          setMobileMenu(false);
+        });
+      });
+
+      // 6. Smooth Scrolling on All #section Anchor Links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href.length < 2) return;
+          const target = document.getElementById(href.slice(1));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // 7. Filter Buttons (Research & Projects)
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.getAttribute('data-filter-group');
+          const filter = btn.getAttribute('data-filter');
+          if (!group || !filter) return;
+
+          // Highlight active pill within this group
+          document.querySelectorAll('.filter-btn[data-filter-group="' + group + '"]').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+          });
+
+          // Show/hide cards matching data-category
+          document.querySelectorAll('[data-group="' + group + '"]').forEach((card) => {
+            const categories = (card.getAttribute('data-category') || '').split(/\s+/);
+            const show = filter === 'all' || categories.includes(filter);
+            card.classList.toggle('hidden-card', !show);
+          });
+        });
+      });
+
+      // 8. CV Modal (Open, Close via X / Backdrop / Escape, Body Scroll Lock, Print)
+      const cvModal = document.getElementById('cv-modal');
+      const closeCvBtn = document.getElementById('close-cv-btn');
+      const cvPrintBtn = document.getElementById('cv-print-btn');
+
+      function openCvModal() {
+        if (!cvModal) return;
+        cvModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCvModal() {
+        if (!cvModal) return;
+        cvModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.js-open-cv').forEach((btn) => {
+        btn.addEventListener('click', openCvModal);
+      });
+
+      if (closeCvBtn) {
+        closeCvBtn.addEventListener('click', closeCvModal);
+      }
+
+      if (cvModal) {
+        cvModal.addEventListener('click', (e) => {
+          if (e.target === cvModal) closeCvModal();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && cvModal && cvModal.classList.contains('open')) {
+          closeCvModal();
+        }
+      });
+
+      if (cvPrintBtn) {
+        cvPrintBtn.addEventListener('click', () => {
+          try {
+            window.print();
+          } catch (err) {
+            showToast('Print blocked in preview. Open downloaded index.html in your browser.');
+          }
+        });
+      }
+
+      // 9. Contact Form Validation & Client-Side Toast
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('contact-name');
+          const emailInput = document.getElementById('contact-email');
+          const messageInput = document.getElementById('contact-message');
+
+          const name = nameInput ? nameInput.value.trim() : '';
+          const email = emailInput ? emailInput.value.trim() : '';
+          const message = messageInput ? messageInput.value.trim() : '';
+
+          if (!name || !email || !message) {
+            showToast('Please fill in your name, email, and message.');
+            return;
+          }
+
+          contactForm.reset();
+          showToast('Thank you, ' + name + '! Your message has been received (demo mode).');
+        });
+      }
+
+      // 10. Collapsible GitHub Pages Deployment Guide
+      const deployToggle = document.getElementById('deploy-toggle');
+      const deployContent = document.getElementById('deploy-content');
+      const copyStepsBtn = document.getElementById('copy-steps-btn');
+
+      if (deployToggle && deployContent) {
+        deployToggle.addEventListener('click', () => {
+          const isOpen = deployContent.classList.toggle('open');
+          deployToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      if (copyStepsBtn) {
+        copyStepsBtn.addEventListener('click', () => {
+          const steps = [
+            '1. Create a public repo named yourusername.github.io',
+            '2. Upload this file as index.html to the main branch',
+            '3. Enable Settings > Pages > Deploy from branch (main / root) and click Save',
+            '4. Visit https://yourusername.github.io'
+          ].join('\n');
+          copyText(steps, 'Deployment steps copied to clipboard.');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
